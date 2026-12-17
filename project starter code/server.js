@@ -27,10 +27,23 @@ import {filterImageFromURL, deleteLocalFiles} from './util/util.js';
   // RETURNS
   //   the filtered image file [!!TIP res.sendFile(filteredpath); might be useful]
 
-    /**************************************************************************** */
+  app.get("/filteredimage", async (req, res) => {
+    const { image_url } = req.query;
+    if (!image_url) {
+      return res.status(404).send("Unable to find image, Please check image_url");
+    }
+    try {
+      const filteredPath = await filterImageFromURL(image_url);
+      res.sendFile(filteredPath, () => deleteLocalFiles([filteredPath]));
+    } catch (error) {
+      res.status(422).send("Unable to process the image");
+    }
+  });
 
   //! END @TODO1
   
+
+
   // Root Endpoint
   // Displays a simple message to the user
   app.get( "/", async (req, res) => {

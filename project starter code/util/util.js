@@ -9,10 +9,15 @@ import Jimp from "jimp";
 //    inputURL: string - a publicly accessible url to an image file
 // RETURNS
 //    an absolute path to a filtered image locally saved file
- export async function filterImageFromURL(inputURL) {
+export async function filterImageFromURL(inputURL) {
   return new Promise(async (resolve, reject) => {
     try {
-      const photo = await Jimp.read(inputURL);
+      const photo = await Jimp.read({
+        url: inputURL,
+        headers: {
+          "User-Agent": "FullStackAppsAWS/1.0 (https://github.com/aoling-wang/cd12099-Full-Stack-Apps-AWS)",
+        },
+      });
       const outpath =
         "/tmp/filtered." + Math.floor(Math.random() * 2000) + ".jpg";
       await photo
